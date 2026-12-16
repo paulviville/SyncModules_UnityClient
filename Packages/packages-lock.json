@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.netpyoung.webp": {
+      "version": "https://github.com/netpyoung/unity.webp.git?path=unity_project/Assets/unity.webp#0.3.25",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "686b1a75e3504595405c399dcd14192e18ad0505"
+    },
     "com.unity.2d.sprite": {
       "version": "1.0.0",
       "depth": 1,
