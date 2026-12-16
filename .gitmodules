@@ -1,0 +1,12 @@
+[submodule "Assets/Libs/SyncModulesCs"]
+	path = Assets/Libs/SyncModulesCs
+	url = ../SyncModulesCs
+[submodule "Assets/Libs/SyncModulesViews"]
+	path = Assets/Libs/SyncModulesViews
+	url = ../SyncModulesViews_Unity
+[submodule "Assets/Libs/SyncModulesTUI"]
+	path = Assets/Libs/SyncModulesTUI
+	url = ../SyncModulesTUI_Unity
+[submodule "Assets/Libs/SyncModulesApp"]
+	path = Assets/Libs/SyncModulesApp
+	url = ../SyncModulesApp_Unity
