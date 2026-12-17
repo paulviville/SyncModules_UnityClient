@@ -19,7 +19,10 @@ public class ClientBootstrap : MonoBehaviour
 	public bool ConnectOnStart;
 
 	/// <summary>Sidebar width, pixels.</summary>
-	public float SidebarWidth = 360;
+	public float SidebarWidth = 400;
+
+	/// <summary>Sidebar stylesheet, Assets/Resources/Sidebar.uss.</summary>
+	private const string SIDEBAR_STYLE = "Sidebar";
 
 	private static readonly MouseBindings MOUSE_BINDINGS = new ( )
 	{
@@ -101,17 +104,20 @@ public class ClientBootstrap : MonoBehaviour
 		viewport.style.flexGrow = 1;
 		root.Add( viewport );
 
+		var styleSheet = Resources.Load<StyleSheet>( SIDEBAR_STYLE );
+		if ( styleSheet != null )
+			root.styleSheets.Add( styleSheet );
+		else
+			Debug.LogWarning( $"ClientBootstrap: Resources/{SIDEBAR_STYLE}.uss not found, sidebar unstyled" );
+
+		/// position and look in Sidebar.uss ( #btn-sidebar, top right like #toolbar )
 		var toggle = new Button { text = "☰", name = "btn-sidebar" };
-		toggle.style.position = Position.Absolute;
-		toggle.style.top = 8;
-		toggle.style.left = 8;
 		viewport.Add( toggle );
 
 		var scroll = new ScrollView( ScrollViewMode.Vertical ) { name = "sidebar" };
+		scroll.horizontalScrollerVisibility = ScrollerVisibility.Hidden;
 		scroll.style.width = SidebarWidth;
-		scroll.style.backgroundColor = new Color( 0.12f, 0.12f, 0.12f, 0.95f );
-		scroll.style.color = new Color( 0.9f, 0.9f, 0.9f );
-		scroll.style.paddingLeft = scroll.style.paddingRight = 4;
+		scroll.style.flexShrink = 0;
 		root.Add( scroll );
 		_sidebar = scroll;
 

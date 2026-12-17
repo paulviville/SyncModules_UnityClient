@@ -152,7 +152,7 @@ MonoBehaviour:
   Url: ws://localhost
   Port: 3000
   ConnectOnStart: 0
-  SidebarWidth: 360
+  SidebarWidth: 400
 --- !u!114 &95118621
 MonoBehaviour:
   m_ObjectHideFlags: 0
